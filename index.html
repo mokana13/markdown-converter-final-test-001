@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Markdown to HTML</title>
+<style>
+body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+#content {
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+  <h1>Markdown Converter</h1>
+
+  <div id="content"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Replace with your Markdown file's content
+      const markdownContent = `
+# Hello, World!
+
+This is a paragraph.
+
+- Item 1
+- Item 2
+
+\`\`\`javascript
+function hello() {
+  console.log('Hello, Marked!');
+}
+\`\`\`
+`.trim(); // Using a sample markdown. Replace with your actual markdown content using an attachment or other method.
+
+      const html = marked.parse(markdownContent);
+      document.getElementById('content').innerHTML = html;
+    });
+  </script>
+
+</body>
+</html>
