@@ -12,6 +12,7 @@ body {
   padding: 10px;
 }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
 </head>
 <body>
 
@@ -20,6 +21,7 @@ body {
   <div id="content"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       // Replace with your Markdown file's content
@@ -40,6 +42,9 @@ function hello() {
 
       const html = marked.parse(markdownContent);
       document.getElementById('content').innerHTML = html;
+      document.querySelectorAll('pre code').forEach((block) => {
+        hljs.highlightBlock(block);
+      });
     });
   </script>
 
